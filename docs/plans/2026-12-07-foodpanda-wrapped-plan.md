@@ -75,7 +75,7 @@ apps/site/                       Next.js landing page
 ## Phase 1 — Core logic (TDD, `packages/core`)
 
 ### Task 1.1: Types + fixture
-- [ ] `src/types.ts`:
+- [x] `src/types.ts`:
 ```ts
 export type Order = {
   code: string; orderedAt: string; total: number; subtotal: number;
@@ -86,20 +86,20 @@ export type Order = {
 };
 export type WrappedData = { schemaVersion: 1; fetchedAt: string; country: "mm"; currency: "MMK"; orders: Order[] };
 ```
-- [ ] `test/fixtures/sample-page.json`: 3 orders from the real sample, with `delivery_address`, `order_address`, lat/lng replaced by fake values (sanitize test proves they're dropped). Include one with non-null `voucher`.
+- [x] `test/fixtures/sample-page.json`: 3 orders from the real sample, with `delivery_address`, `order_address`, lat/lng replaced by fake values (sanitize test proves they're dropped). Include one with non-null `voucher`.
 
 ### Task 1.2: `sanitize.ts`
-- [ ] Write failing tests:
+- [x] Write failing tests:
   - maps real fixture order → exact `Order` (KFC, 16950, items Nestea Lemon ×1 4600 …)
   - output JSON contains no `address`, `latitude`, `longitude`, `payment` keys/values
   - missing `order_code` → `null`; bad `ordered_at` → `null`
   - missing numbers → 0; missing `order_products` → `[]`
   - `sanitizePage` parses `total_count: "21"` → 21; missing `data.items` → `[]`
-- [ ] Run → FAIL. Implement with `num(v) = Number.isFinite(+v) ? +v : 0`, date regex `^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$`. Voucher amount: first finite of `voucher.value`, `voucher.amount`, `voucher.discount`, else 0.
-- [ ] Run → PASS. Commit `feat(core): sanitize order history`.
+- [x] Run → FAIL. Implement with `num(v) = Number.isFinite(+v) ? +v : 0`, date regex `^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$`. Voucher amount: first finite of `voucher.value`, `voucher.amount`, `voucher.discount`, else 0.
+- [x] Run → PASS. Commit `feat(core): sanitize order history`.
 
 ### Task 1.3: `stats.ts`
-- [ ] Failing tests with hand-built orders:
+- [x] Failing tests with hand-built orders:
   - `availableYears` → distinct years desc
   - `filterByYear(orders, 2026)` and `"all"`; cancelled excluded
   - totals, avg (rounded), first/latest by `orderedAt`
@@ -109,17 +109,17 @@ export type WrappedData = { schemaVersion: 1; fetchedAt: string; country: "mm"; 
   - persona buckets per spec §7 (22–4 wraps midnight)
   - fees: sum delivery/service/tip/voucher
   - empty input → zeros/nulls, no throw
-- [ ] Implement `computeStats(orders): Stats`. PASS. Commit `feat(core): wrapped stats`.
+- [x] Implement `computeStats(orders): Stats`. PASS. Commit `feat(core): wrapped stats`.
 
 ### Task 1.4: `fetcher.ts`
-- [ ] Signature:
+- [x] Signature:
 ```ts
 type PageResult = { items: unknown[]; totalCount: number };
 type FetchPage = (offset: number, limit: number) => Promise<PageResult>;
 class FetchError extends Error { constructor(public kind: "AUTH_REQUIRED"|"RATE_LIMITED"|"SERVER"|"NETWORK", public status?: number) }
 fetchAllOrders(opts: { fetchPage: FetchPage; limit?: number; delayMs?: () => number; sleep?: (ms:number)=>Promise<void>; maxPages?: number; maxRetries?: number; onProgress?: (p:{fetched:number,total:number,page:number})=>void }): Promise<Order[]>
 ```
-- [ ] Failing tests (fake `fetchPage`, `sleep` = no-op):
+- [x] Failing tests (fake `fetchPage`, `sleep` = no-op):
   - 45 orders / limit 20 → 3 calls, 45 orders
   - stops at `total_count` even if API keeps returning full pages
   - empty page stops; short page stops
@@ -128,40 +128,41 @@ fetchAllOrders(opts: { fetchPage: FetchPage; limit?: number; delayMs?: () => num
   - `RATE_LIMITED` retried up to 3 then throws with `partial` orders attached
   - `AUTH_REQUIRED` throws immediately
   - `onProgress` called per page
-- [ ] Implement. PASS. Commit `feat(core): paginated fetcher`.
+- [x] Implement. PASS. Commit `feat(core): paginated fetcher`.
 
 ### Task 1.5: `format.ts`
-- [ ] Tests + impl: `formatMMK(16950,"en")` → `"16,950 Ks"`; `"my"` → Burmese digits `"၁၆,၉၅၀ ကျပ်"`; hour labels (`15` → `"3 PM"`).
-- [ ] Commit `feat(core): formatting helpers`.
+- [x] Tests + impl: `formatMMK(16950,"en")` → `"16,950 Ks"`; `"my"` → Burmese digits `"၁၆,၉၅၀ ကျပ်"`; hour labels (`15` → `"3 PM"`).
+- [x] Commit `feat(core): formatting helpers`.
 
 ---
 
 ## Phase 2 — Extension plumbing
 
 ### Task 2.1: `content/api.ts` fetchPage
-- [ ] `fetch(url, {credentials:"include", headers:{accept:"application/json"}})`. Map 401/403 → `AUTH_REQUIRED`, 429 → `RATE_LIMITED`, 5xx → `SERVER`.
-- [ ] Auth fallback (pending header confirmation): on 401, read token from `document.cookie` `token=` or `localStorage` keys matching /token/i, retry with `Authorization: Bearer`. Isolate in `getAuthHeaders()`.
-- [ ] `language_id` from page `<html lang>` (en → 1, my → 3; verify).
+- [x] `fetch(url, {credentials:"include", headers:{accept:"application/json"}})`. Map 401/403 → `AUTH_REQUIRED`, 429 → `RATE_LIMITED`, 5xx → `SERVER`.
+- [x] Auth fallback (pending header confirmation): on 401, read token from `document.cookie` `token=` or `localStorage` keys matching /token/i, retry with `Authorization: Bearer`. Isolate in `getAuthHeaders()`.
+  - **Implemented:** the real request uses `Authorization: Bearer <JWT>` + `X-FP-API-KEY: volo` (cookies alone are not enough). `api.ts#findToken()` scans cookies + web storage for a non-expired JWT with `API_CUSTOMER` scope. `language_id=3` matches the web app.
+- [x] `language_id` from page `<html lang>` (en → 1, my → 3; verify).
 - [ ] Manual verify on real account. Commit.
 
 ### Task 2.2: Content UI
-- [ ] Shadow-DOM mounted React: floating pill "Get my Wrapped" (bottom-right), overlay with progress bar + count, error states (login required, rate limited, network), success → `chrome.runtime.sendMessage({type:"OPEN_WRAPPED"})`.
-- [ ] Sanitize per page; save `WrappedData` to `chrome.storage.local` key `wrapped`.
-- [ ] Listen for `{type:"START"}` from background.
+- [x] Shadow-DOM mounted React: floating pill "Get my Wrapped" (bottom-right), overlay with progress bar + count, error states (login required, rate limited, network), success → `chrome.runtime.sendMessage({type:"OPEN_WRAPPED"})`.
+- [x] Sanitize per page; save `WrappedData` to `chrome.storage.local` key `wrapped`.
+- [x] Listen for `{type:"START"}` from background.
 
 ### Task 2.3: Background
-- [ ] `action.onClicked`: if active tab is foodpanda.com.mm → send START; else open `https://www.foodpanda.com.mm/` in new tab.
-- [ ] `OPEN_WRAPPED` → `chrome.tabs.create({url: chrome.runtime.getURL("src/wrapped/index.html")})`. (Note: `tabs.create` does not require `tabs` permission.)
+- [x] `action.onClicked`: if active tab is foodpanda.com.mm → send START; else open `https://www.foodpanda.com.mm/` in new tab.
+- [x] `OPEN_WRAPPED` → `chrome.tabs.create({url: chrome.runtime.getURL("src/wrapped/index.html")})`. (Note: `tabs.create` does not require `tabs` permission.)
 
 ---
 
 ## Phase 3 — Wrapped deck (design-heavy; use frontend design skill)
 
 ### Task 3.1: Deck engine
-- [ ] Story progress bar, tap left/right halves, ←/→, hold-to-pause, auto-advance 6s, Motion `AnimatePresence` transitions, count-up hook.
-### Task 3.2: Slides 1–7 per spec §8 with per-slide gradient palettes.
-### Task 3.3: Year picker, EN/MY toggle (persisted to storage), empty state, Clear data, Export/Import JSON.
-### Task 3.4: Fonts — bundle display font + Noto Sans Myanmar locally.
+- [x] Story progress bar, tap left/right halves, ←/→, hold-to-pause, auto-advance 6s, Motion `AnimatePresence` transitions, count-up hook.
+### Task 3.2 ✅: Slides 1–7 per spec §8 with per-slide gradient palettes.
+### Task 3.3 (year picker + empty state done): Year picker, EN/MY toggle (persisted to storage), empty state, Clear data, Export/Import JSON.
+### Task 3.4 ✅: Fonts — bundle display font + Noto Sans Myanmar locally.
 ### Task 3.5: PNG export via `html-to-image` at 1080×1920; logos pre-fetched to data URLs, fallback initials.
 
 ## Phase 4 — Landing site

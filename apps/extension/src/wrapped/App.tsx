@@ -1,19 +1,52 @@
-import { motion } from "motion/react";
+import { useEffect, useMemo, useState } from "react";
+import { availableYears, computeStats, type WrappedData, type YearFilter } from "@fw/core";
+import { Deck } from "./Deck";
+import { buildSlides } from "@fw/slides";
+import { loadWrappedData } from "./data";
 
 export default function App() {
-  return (
-    <main className="grid min-h-dvh place-items-center bg-gradient-to-br from-panda via-grape to-ink text-cream">
-      <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.9 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: "spring", stiffness: 120, damping: 14 }}
-        className="text-center"
-      >
-        <p className="text-sm font-bold uppercase tracking-[0.3em] text-lime">Panda Wrapped</p>
-        <h1 className="mt-4 font-display text-7xl leading-none md:text-9xl">Your year
-          <br />in food.</h1>
-        <p className="mt-6 text-cream/70">Starter scaffold — slides coming in Phase 3.</p>
-      </motion.div>
-    </main>
+  const [data, setData] = useState<WrappedData | null | undefined>(undefined);
+  const [year, setYear] = useState<YearFilter | null>(null);
+
+  useEffect(() => {
+    loadWrappedData().then(setData);
+  }, []);
+
+  const years = useMemo(() => (data ? availableYears(data.orders) : []), [data]);
+  const activeYear: YearFilter = year ?? years[0] ?? "all";
+  const slides = useMemo(
+    () => (data ? buildSlides(computeStats(data.orders, activeYear), activeYear) : []),
+    [data, activeYear],
   );
+
+  if (data === undefined) return null;
+  if (!data || data.orders.length === 0) {
+    return (
+      <main className="grid min-h-dvh place-items-center px-6 text-center">
+        <div>
+          <h1 className="font-display text-5xl font-extrabold">No orders yet</h1>
+          <p className="mt-3 opacity-70">Open foodpanda.com.mm and click “Get my Wrapped”.</p>
+        </div>
+      </main>
+    );
+  }
+
+  const header = (
+    <nav className="flex flex-wrap justify-center gap-2" aria-label="Choose year">
+      {[...years, "all" as const].map((y) => (
+        <button
+          key={y}
+          aria-pressed={y === activeYear}
+          onClick={() => setYear(y)}
+          className={`rounded-full px-4 py-1.5 text-sm font-bold transition active:scale-95 ${
+            y === activeYear ? "bg-cream text-ink" : "bg-cream/10 text-cream hover:bg-cream/20"
+          }`}
+        >
+          {y === "all" ? "All time" : y}
+        </button>
+      ))}
+    </nav>
+  );
+
+  return <Deck key={activeYear} slides={slides} header={header} />;
 }

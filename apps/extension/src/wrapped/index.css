@@ -1,2 +1,23 @@
 @import "tailwindcss";
 @import "@fw/ui/tokens.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/noto-sans-myanmar";
+@import "@fw/slides/slides.css";
+@source "../../../../packages/slides/src";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+/* Keep the portrait composition and its controls together on short screens. */
+html {
+  font-size: clamp(10px, min(3.52vw, 1.8dvh), 16px);
+}
+

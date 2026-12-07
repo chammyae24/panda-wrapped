@@ -1,7 +1,12 @@
 @import "tailwindcss";
 @import "@fw/ui/tokens.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/noto-sans-myanmar";
+@import "@fw/slides/slides.css";
+@source "../../../packages/slides/src";
 
 body {
   background: var(--color-ink);
   color: var(--color-cream);
+  font-family: var(--font-sans);
 }

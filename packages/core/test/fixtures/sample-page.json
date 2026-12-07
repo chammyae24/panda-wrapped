@@ -1,0 +1,412 @@
+{
+  "data": {
+    "total_count": "21",
+    "items": [
+      {
+        "order_id": 0,
+        "order_code": "t1fr-2649-fw9g",
+        "ordered_at": {
+          "date": "2026-12-06 15:38:24",
+          "timezone": "Asia/Yangon"
+        },
+        "total_value": 16950,
+        "subtotal": 16300,
+        "delivery_fee": 500,
+        "vendor": {
+          "code": "t1fr",
+          "name": "KFC (Junction Square)",
+          "logo": "https://images.deliveryhero.io/image/fd-mm/mm-logos/cj7io-logo.jpg",
+          "hero_listing_image": "https://foodpanda.dhmedia.io/image/fd-mm/LH/t1fr-listing.jpg",
+          "vertical": "restaurants",
+          "latitude": 16.1,
+          "longitude": 96.1,
+          "address": "FAKE vendor address"
+        },
+        "voucher": null,
+        "order_products": [
+          {
+            "name": "Nestea Lemon",
+            "quantity": 1,
+            "total_price": 4600
+          },
+          {
+            "name": "5pc XL Hot Wings",
+            "quantity": 1,
+            "total_price": 11700
+          }
+        ],
+        "rider_tip": 0,
+        "service_fee_total": 150,
+        "expedition_type": "delivery",
+        "status_flags": {
+          "is_paid": true,
+          "is_active": false,
+          "is_picked_up": false,
+          "is_delivered": true,
+          "is_canceled": false,
+          "is_preorder": false,
+          "is_preorder_active": false,
+          "is_past_order": true,
+          "is_completed": true,
+          "is_reorderable": true,
+          "is_reorderable_after_cancellation": false,
+          "is_rateable": false,
+          "is_meal_for_one": false
+        },
+        "dynamic_fees": [
+          {
+            "translation_key": "NEXTGEN_CART_SUBTOTAL",
+            "value": 16300,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_DELIVERY_FEE",
+            "value": 500,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_CART_SERVICE_FEE",
+            "value": 150,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_TOTAL_VAT",
+            "value": 16950,
+            "style": "highlight",
+            "text_color": "neutral_primary",
+            "tag": null,
+            "placeholder": {}
+          }
+        ],
+        "order_address": {
+          "address_line1": "FAKE 1 Test Street",
+          "latitude": 16.000001,
+          "longitude": 96.000001,
+          "delivery_instructions": "FAKE leave at door",
+          "phone": "+95900000000"
+        },
+        "delivery_address": {
+          "address_line1": "FAKE 1 Test Street",
+          "latitude": 16.000001,
+          "longitude": 96.000001,
+          "delivery_instructions": "FAKE leave at door",
+          "phone": "+95900000000"
+        },
+        "payment": {
+          "type": "FAKE_CARD",
+          "card_last4": "0000"
+        },
+        "payment_type_code": "FAKE_CARD",
+        "status_history": [
+          {
+            "code": "FAKE",
+            "rider": {
+              "name": "FAKE Rider",
+              "phone": "+95911111111"
+            }
+          }
+        ]
+      },
+      {
+        "order_id": 0,
+        "order_code": "t1jv-2601-9aj4",
+        "ordered_at": {
+          "date": "2026-01-01 17:53:37",
+          "timezone": "Asia/Yangon"
+        },
+        "total_value": 17800,
+        "subtotal": 19500,
+        "delivery_fee": 1000,
+        "vendor": {
+          "code": "t1jv",
+          "name": "KFC (Hledan)",
+          "logo": "https://images.deliveryhero.io/image/fd-mm/mm-logos/cj7io-logo.jpg",
+          "hero_listing_image": "https://foodpanda.dhmedia.io/image/fd-mm/LH/t1jv-listing.jpg",
+          "vertical": "restaurants",
+          "latitude": 16.1,
+          "longitude": 96.1,
+          "address": "FAKE vendor address"
+        },
+        "voucher": {
+          "voucher": "kfcny",
+          "expirationDate": 1796664599000,
+          "type": "product_category",
+          "value": 3300,
+          "description": ""
+        },
+        "order_products": [
+          {
+            "name": "3pc Chicken Promo",
+            "quantity": 1,
+            "total_price": 15300
+          },
+          {
+            "name": "Iced Milo",
+            "quantity": 1,
+            "total_price": 4200
+          }
+        ],
+        "rider_tip": 0,
+        "service_fee_total": 100,
+        "expedition_type": "delivery",
+        "status_flags": {
+          "is_paid": true,
+          "is_active": false,
+          "is_picked_up": false,
+          "is_delivered": true,
+          "is_canceled": false,
+          "is_preorder": false,
+          "is_preorder_active": false,
+          "is_past_order": true,
+          "is_completed": true,
+          "is_reorderable": true,
+          "is_reorderable_after_cancellation": false,
+          "is_rateable": false,
+          "is_meal_for_one": false
+        },
+        "dynamic_fees": [
+          {
+            "translation_key": "NEXTGEN_CART_SUBTOTAL",
+            "value": 19500,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_DELIVERY_FEE",
+            "value": 1000,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_OTP_PRIO_DELIVERY_FEE_LINE",
+            "value": 500,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_CART_SERVICE_FEE",
+            "value": 100,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_COUT_VOUCHER",
+            "name": "kfcny",
+            "value": -3300,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_TOTAL_VAT",
+            "value": 17800,
+            "style": "highlight",
+            "text_color": "neutral_primary",
+            "tag": null,
+            "placeholder": {}
+          }
+        ],
+        "order_address": {
+          "address_line1": "FAKE 1 Test Street",
+          "latitude": 16.000001,
+          "longitude": 96.000001,
+          "delivery_instructions": "FAKE leave at door",
+          "phone": "+95900000000"
+        },
+        "delivery_address": {
+          "address_line1": "FAKE 1 Test Street",
+          "latitude": 16.000001,
+          "longitude": 96.000001,
+          "delivery_instructions": "FAKE leave at door",
+          "phone": "+95900000000"
+        },
+        "payment": {
+          "type": "FAKE_CARD",
+          "card_last4": "0000"
+        },
+        "payment_type_code": "FAKE_CARD",
+        "status_history": [
+          {
+            "code": "FAKE",
+            "rider": {
+              "name": "FAKE Rider",
+              "phone": "+95911111111"
+            }
+          }
+        ]
+      },
+      {
+        "order_id": 0,
+        "order_code": "e53m-2640-n0fi",
+        "ordered_at": {
+          "date": "2026-10-03 14:41:41",
+          "timezone": "Asia/Yangon"
+        },
+        "total_value": 16200,
+        "subtotal": 18250,
+        "delivery_fee": 500,
+        "vendor": {
+          "code": "e53m",
+          "name": "MOMOYO (Time City)",
+          "logo": "",
+          "hero_listing_image": "https://images.deliveryhero.io/image/fd-mm/LH/e53m-listing.jpg",
+          "vertical": "restaurants",
+          "latitude": 16.1,
+          "longitude": 96.1,
+          "address": "FAKE vendor address"
+        },
+        "voucher": null,
+        "order_products": [
+          {
+            "name": "Jumbo Fruit Tea",
+            "quantity": 1,
+            "total_price": 18250
+          }
+        ],
+        "rider_tip": 0,
+        "service_fee_total": 95.24,
+        "expedition_type": "delivery",
+        "status_flags": {
+          "is_paid": true,
+          "is_active": false,
+          "is_picked_up": false,
+          "is_delivered": true,
+          "is_canceled": false,
+          "is_preorder": false,
+          "is_preorder_active": false,
+          "is_past_order": true,
+          "is_completed": true,
+          "is_reorderable": true,
+          "is_reorderable_after_cancellation": false,
+          "is_rateable": false,
+          "is_meal_for_one": false
+        },
+        "dynamic_fees": [
+          {
+            "translation_key": "NEXTGEN_CART_SUBTOTAL",
+            "value": 18250,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_DELIVERY_FEE",
+            "value": 500,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_OTP_PRIO_DELIVERY_FEE_LINE",
+            "value": 1000,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "Order_Breakdown_Discounts",
+            "value": -3650,
+            "style": "body",
+            "text_color": "deal_text_on_white",
+            "tag": null,
+            "placeholder": {},
+            "dynamic_fee_detail_view": {
+              "title": {
+                "translation_key": "Order_Discounts_Detail_Bottomsheet_Title",
+                "style": "title_m",
+                "color": "neutral_primary",
+                "name": ""
+              },
+              "description": {
+                "translation_key": "Order_Discounts_Detail_Bottomsheet_Description",
+                "style": "body_sm",
+                "color": "neutral_primary",
+                "name": ""
+              },
+              "style_icon": "",
+              "dynamic_fee_breakdown": [
+                {
+                  "translation_key": "NEXTGEN_CART_DISCOUNT",
+                  "value": -3650,
+                  "style": "body_sm",
+                  "text_color": "deal_text_on_white",
+                  "tag": null,
+                  "placeholder": {},
+                  "name_style": "highlight_sm",
+                  "name_text_color": "neutral_primary"
+                }
+              ]
+            },
+            "name_style": "body",
+            "name_text_color": "neutral_secondary"
+          },
+          {
+            "translation_key": "NEXTGEN_CART_SERVICE_FEE",
+            "value": 95.24,
+            "style": "body",
+            "text_color": "neutral_secondary",
+            "tag": null,
+            "placeholder": {}
+          },
+          {
+            "translation_key": "NEXTGEN_TOTAL_VAT",
+            "value": 16200,
+            "style": "highlight",
+            "text_color": "neutral_primary",
+            "tag": null,
+            "placeholder": {}
+          }
+        ],
+        "order_address": {
+          "address_line1": "FAKE 1 Test Street",
+          "latitude": 16.000001,
+          "longitude": 96.000001,
+          "delivery_instructions": "FAKE leave at door",
+          "phone": "+95900000000"
+        },
+        "delivery_address": {
+          "address_line1": "FAKE 1 Test Street",
+          "latitude": 16.000001,
+          "longitude": 96.000001,
+          "delivery_instructions": "FAKE leave at door",
+          "phone": "+95900000000"
+        },
+        "payment": {
+          "type": "FAKE_CARD",
+          "card_last4": "0000"
+        },
+        "payment_type_code": "FAKE_CARD",
+        "status_history": [
+          {
+            "code": "FAKE",
+            "rider": {
+              "name": "FAKE Rider",
+              "phone": "+95911111111"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,320 @@
+/* Landing page demo: the Foodpanda orders page, the extension's button and
+   card, and the Wrapped deck coming forward. Everything scoped under .fw-demo. */
+
+.fw-demo .ss-stage {
+  --gutter: 40px;
+  overflow: hidden;
+  background: transparent;
+  --ss-font: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+/* Corner bleed: inset top and left, off the bottom. */
+.fw-demo .fw-win {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  width: 720px;
+  height: 620px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.fw-demo .fw-win .ss-window__body {
+  background: var(--ss-surface);
+}
+
+.fw-demo .fw-page {
+  display: flex;
+  gap: 32px;
+  height: 100%;
+  padding: 24px 28px;
+}
+
+.fw-demo .fw-main {
+  flex: none;
+  width: 360px;
+}
+
+.fw-demo .fw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.fw-demo .fw-title {
+  color: var(--ss-text-strong);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.fw-demo .fw-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--ss-line);
+  border-radius: 0;
+}
+
+.fw-demo .fw-name {
+  color: var(--ss-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fw-demo .fw-sub {
+  color: var(--ss-text);
+  font-size: 12px;
+}
+
+.fw-demo .fw-total {
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fw-demo .fw-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 200px;
+  padding-top: 40px;
+}
+
+/* The extension's own progress card, over a dimmed page. */
+.fw-demo .fw-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 0, 10, 0.35);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.fw-demo .fw-backdrop[data-show] {
+  opacity: 1;
+}
+
+.fw-demo .fw-card {
+  position: absolute;
+  top: 110px;
+  left: 208px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 320px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #fff;
+  color: #1d0b14;
+  box-shadow: var(--ss-shadow-float);
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.98);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fw-demo .fw-card[data-show] {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.fw-demo .fw-card__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.fw-demo .fw-card .ss-meter {
+  height: 8px;
+  border-radius: 4px;
+  background: #fbe3ee;
+}
+
+.fw-demo .fw-card__line {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.fw-demo .fw-card__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* The count's own slot, as wide as its widest value, so the line never moves. */
+.fw-demo .fw-card__slot {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fw-demo .fw-card__small {
+  color: #7a5a68;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* The extension's floating button, where it sits on the page. */
+.fw-demo .fw-pill {
+  position: absolute;
+  right: 64px;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #d70f64;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(215, 15, 100, 0.45);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease;
+}
+
+.fw-demo .fw-pill[data-show] {
+  opacity: 1;
+  transform: none;
+}
+
+.fw-demo .fw-pill[data-hover] {
+  background: #c00d59;
+}
+
+.fw-demo .fw-pill[data-pressed] {
+  transform: scale(0.97);
+}
+
+/* The Wrapped tab comes forward: the deck at the extension's own size
+   (420px wide, 16px rem), scaled as one picture. It straddles the window's
+   right edge over the page's filler column. */
+.fw-demo .fw-deckwrap {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 260px;
+  height: 462px;
+  z-index: 40;
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fw-demo .fw-deckwrap[data-show] {
+  opacity: 1;
+  transform: none;
+}
+
+.fw-demo .fw-deckscale {
+  width: 420px;
+  transform: scale(0.619);
+  transform-origin: top left;
+}
+
+/* Exempt from the kit's host guards (see stage.css), styled by Tailwind. */
+.fw-deck {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 9 / 16;
+  width: 420px;
+  overflow: hidden;
+  border-radius: 2rem;
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 40px 120px -30px rgba(215, 15, 100, 0.55);
+  transition: background-color 0.7s ease, color 0.7s ease;
+  user-select: none;
+}
+
+.fw-deck__bars {
+  position: absolute;
+  inset: 16px 16px auto;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+}
+
+.fw-deck__bar {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.fw-deck__fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.fw-deck__fill[data-state="done"] {
+  width: 100%;
+}
+
+.fw-deck__fill[data-state="playing"] {
+  animation: fw-fill linear forwards;
+}
+
+@keyframes fw-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.fw-deck__slide {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 28px 32px;
+}
+
+/* Narrow: the page runs off the right, the deck stands over it. */
+.fw-demo .ss-stage[data-layout="compact"] {
+  --gutter: 16px;
+}
+
+.fw-demo .ss-stage[data-layout="compact"] .fw-win {
+  width: 420px;
+}
+
+.fw-demo .ss-stage[data-layout="compact"] .fw-page {
+  padding: 20px 16px;
+}
+
+.fw-demo .ss-stage[data-layout="compact"] .fw-main {
+  flex: none;
+  width: 310px;
+}
+
+.fw-demo .ss-stage[data-layout="compact"] .fw-card {
+  left: 16px;
+  width: 294px;
+  transform: translateY(10px) scale(0.98);
+}
+
+.fw-demo .ss-stage[data-layout="compact"] .fw-card[data-show] {
+  transform: none;
+}
+
+.fw-demo .ss-stage[data-layout="compact"] .fw-pill {
+  right: 16px;
+}
+
+.fw-demo .ss-stage[data-layout="compact"] .fw-deckwrap {
+  top: 64px;
+  right: auto;
+  left: 47px;
+  width: 264px;
+  height: 470px;
+}
+
+.fw-demo .ss-stage[data-layout="compact"] .fw-deckscale {
+  transform: scale(0.6286);
+}

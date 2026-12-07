@@ -1,12 +1,12 @@
 @theme {
   --color-panda: #d70f64;
   --color-panda-dark: #a00b4a;
-  --color-ink: #12020a;
+  --color-ink: #14040c;
   --color-cream: #fff4ea;
   --color-lime: #c6ff3d;
   --color-sun: #ffcc2e;
   --color-sky: #4fd1ff;
   --color-grape: #6b2bff;
-  --font-display: "Archivo Black", "Noto Sans Myanmar", system-ui, sans-serif;
-  --font-sans: "Inter", "Noto Sans Myanmar", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Noto Sans Myanmar Variable", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", "Noto Sans Myanmar Variable", system-ui, sans-serif;
 }

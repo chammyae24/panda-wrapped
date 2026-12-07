@@ -6,3 +6,5 @@ out
 .env*
 *.tsbuildinfo
 .DS_Store
+*.local.json
+release

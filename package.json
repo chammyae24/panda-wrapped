@@ -1,13 +1,19 @@
 {
   "name": "foodpanda-wrapped",
   "private": true,
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "test": "npm run test -w @fw/core",
     "dev:ext": "npm run dev -w @fw/extension",
     "build:ext": "npm run build -w @fw/extension",
     "dev:site": "npm run dev -w @fw/site",
     "build:site": "npm run build -w @fw/site",
-    "typecheck": "npm run typecheck --workspaces --if-present"
-  }
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "preview:ext": "npm run preview -w @fw/extension",
+    "package:ext": "npm run package -w @fw/extension"
+  },
+  "type": "module"
 }

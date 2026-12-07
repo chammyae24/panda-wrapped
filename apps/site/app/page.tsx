@@ -1,38 +1,85 @@
+import Link from "next/link";
+import { SiteFooter } from "./components/SiteFooter";
+import WrappedDemo from "./demo/WrappedDemo";
+
 const steps = [
-  { n: "01", title: "Install the extension", body: "Add Panda Wrapped to Chrome or Edge." },
-  { n: "02", title: "Log in to Foodpanda", body: "Open foodpanda.com.mm on your computer." },
-  { n: "03", title: "Tap “Get my Wrapped”", body: "Your year in food plays instantly." },
+  { n: "၀၁", title: "Extension ထည့်ပါ", body: "Panda Wrapped ကို Chrome၊ Edge သို့မဟုတ် Firefox တွင် ထည့်သွင်းပါ။ ထည့်နည်းကို ဤနေရာတွင် ကြည့်ပါ။", href: "/install" },
+  { n: "၀၂", title: "Foodpanda သို့ log in ဝင်ပါ", body: "ကွန်ပျူတာပေါ်ရှိ browser တွင် foodpanda.com.mm ကို ဖွင့်ပါ။" },
+  {
+    n: "၀၃",
+    title: "Orders စာမျက်နှာသို့ သွားပါ",
+    body: "foodpanda.com.mm/new/orders ကို ဖွင့်ပါ။ ဤနေရာကို နှိပ်၍လည်း သွားနိုင်ပါသည်။",
+    href: "https://www.foodpanda.com.mm/new/orders",
+  },
+  { n: "၀၄", title: "“Get my Wrapped” ကို နှိပ်ပါ", body: "သင့်တစ်နှစ်တာ အစားအသောက် မှတ်တမ်းကို ချက်ချင်း ကြည့်ရှုနိုင်ပါပြီ။" },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-dvh overflow-hidden bg-gradient-to-br from-panda via-grape to-ink">
-      <section className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-24 md:py-36">
-        <p className="text-sm font-bold uppercase tracking-[0.3em] text-lime">
-          Panda Wrapped · unofficial
-        </p>
-        <h1 className="font-display text-6xl leading-[0.9] md:text-[9rem]">
-          Your year
-          <br />
-          in food.
-        </h1>
-        <p className="max-w-xl text-lg text-cream/80">
-          Top restaurants, favourite dishes, late-night cravings — your Foodpanda
-          history, Wrapped. Everything stays in your browser.
-        </p>
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
-          {steps.map((s) => (
-            <li key={s.n} className="rounded-3xl bg-cream/10 p-6 backdrop-blur">
-              <span className="font-display text-4xl text-sun">{s.n}</span>
-              <h2 className="mt-3 text-xl font-bold">{s.title}</h2>
-              <p className="mt-1 text-cream/70">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <footer className="px-6 pb-10 text-center text-xs text-cream/50">
-        Not affiliated with Foodpanda or Delivery Hero.
-      </footer>
-    </main>
+    <>
+      <main lang="my" className="min-h-dvh overflow-hidden bg-gradient-to-br from-panda via-grape to-ink">
+        <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-28">
+          <div className="flex flex-col gap-8">
+            <p className="text-sm font-bold text-lime">
+              <span className="uppercase tracking-[0.3em]">Panda Wrapped</span> · တရားဝင် မဟုတ်ပါ
+            </p>
+            <h1 className="font-display text-5xl leading-[1.45] md:text-7xl">
+              သင့်တစ်နှစ်တာ
+              <br />
+              အစားအသောက်။
+            </h1>
+            <p className="max-w-xl text-lg leading-8 text-cream/80">
+              အများဆုံးမှာခဲ့သော ဆိုင်များ၊ အကြိုက်ဆုံး ဟင်းလျာများ၊ ညနက်ပိုင်း ဗိုက်ဆာမှုများ — သင့် Foodpanda
+              မှတ်တမ်းကို Wrapped အဖြစ် ပြန်ကြည့်ပါ။ ဒေတာအားလုံး သင့် browser ထဲမှာပဲ ရှိပါသည်။
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/install"
+                className="rounded-full bg-lime px-6 py-3 font-bold text-ink transition hover:brightness-95"
+              >
+                Extension ထည့်သွင်းရန်
+              </Link>
+              <Link href="/privacy" className="rounded-full bg-cream/10 px-6 py-3 font-bold transition hover:bg-cream/20">
+                သင့်ဒေတာကို ကိုင်တွယ်ပုံ
+              </Link>
+            </div>
+            <p className="max-w-xl text-sm leading-7 text-cream/60">
+              Chrome Web Store နှင့် Firefox Add-ons တွင် စိစစ်နေဆဲ ဖြစ်ပါသည်။ ယခုလောလောဆယ် download ယူပြီး
+              Developer mode ဖြင့် စမ်းသုံးနိုင်ပါသည်။
+            </p>
+          </div>
+          <div className="-mx-6 lg:mx-0">
+            <WrappedDemo />
+            <p className="mt-2 text-center text-xs text-cream/50">စမ်းသပ်ပြသရန် အော်ဒါများဖြင့် ပြုလုပ်ထားသော နမူနာ။</p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-6 py-20">
+          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s) => {
+              const body = (
+                <>
+                  <span className="font-display text-4xl text-sun">{s.n}</span>
+                  <h2 className="mt-3 text-xl font-bold leading-relaxed">{s.title}</h2>
+                  <p className="mt-1 leading-7 text-cream/70">{s.body}</p>
+                </>
+              );
+              return (
+                <li key={s.n} className="rounded-3xl bg-cream/10 p-6 backdrop-blur">
+                  {s.href ? (
+                    <Link href={s.href} className="block">
+                      {body}
+                    </Link>
+                  ) : (
+                    body
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

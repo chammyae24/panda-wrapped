@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build && vite build -c vite.content.config.ts",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "preview": "vite --port 5180",
+    "package": "npm run build && node scripts/package.mjs",
+    "lint:firefox": "npx --yes web-ext@latest lint -s release/firefox"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -20,9 +23,13 @@
     "vite": "^8.4.1"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/noto-sans-myanmar": "^5.3.1",
+    "@fw/core": "*",
     "@fw/ui": "*",
     "motion": "^15.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "@fw/slides": "*"
   }
 }
