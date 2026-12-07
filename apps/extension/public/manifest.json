@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Panda Wrapped (unofficial)",
+  "description": "Your year on Foodpanda, Wrapped. Runs entirely in your browser.",
+  "version": "0.1.0",
+  "icons": { "128": "icons/icon-128.png" },
+  "action": { "default_title": "Get my Wrapped" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.foodpanda.com.mm/*",
+    "https://mm.fd-api.com/*",
+    "https://images.deliveryhero.io/*",
+    "https://foodpanda.dhmedia.io/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.foodpanda.com.mm/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
