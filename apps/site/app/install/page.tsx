@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 // Temporary builds while the store listings are in review. Swap to the store URLs once approved.
 const downloads = {
-  chrome: "https://www.mediafire.com/file/ut9xdhhyaptjrqb/panda-wrapped.zip/file",
-  firefox: "https://www.mediafire.com/file/ya2hu1nagdx1b70/panda-wrapped.zip/file",
+  chrome: "https://www.mediafire.com/file/64toz4cgufqn8aa/panda-wrapped-0.1.0-chrome.zip/file",
+  firefox: "https://www.mediafire.com/file/hjt6jv1vatidm05/panda-wrapped-0.1.0-firefox.zip/file",
 };
 
 function DownloadButton({ href, label }: { href: string; label: string }) {
@@ -40,7 +40,7 @@ export default function Install() {
         <ol>
           <li>
             အထက်ပါ ခလုတ်ကို နှိပ်ပါ။ MediaFire စာမျက်နှာ ပွင့်လာလျှင် အပြာရောင် <strong>Download</strong> ခလုတ်ကို နှိပ်ပြီး{" "}
-            <code>panda-wrapped.zip</code> ကို ယူပါ။ (ကြော်ငြာ popup များ ပေါ်လာပါက ပိတ်လိုက်ပါ။)
+            <code>panda-wrapped-0.1.0-chrome.zip</code> ကို ယူပါ။ (ကြော်ငြာ popup များ ပေါ်လာပါက ပိတ်လိုက်ပါ။)
           </li>
           <li>
             Download ရလာသော ZIP ဖိုင်ကို right-click နှိပ်ပြီး <strong>Extract All</strong> ဖြင့် ဖြည်ပါ။ ဖြည်ထားသော folder ကို
@@ -86,7 +86,7 @@ export default function Install() {
         <ol>
           <li>
             အထက်ပါ ခလုတ်မှ MediaFire စာမျက်နှာသို့ သွားပြီး <strong>Download</strong> ကို နှိပ်ကာ{" "}
-            <code>panda-wrapped.zip</code> ကို ယူပါ။ ဤ ZIP ကို ဖြည်ရန် မလိုပါ။
+            <code>panda-wrapped-0.1.0-firefox.zip</code> ကို ယူပါ။ ဤ ZIP ကို ဖြည်ရန် မလိုပါ။
           </li>
           <li>
             Address bar တွင် <code>about:debugging#/runtime/this-firefox</code> ဟု ရိုက်ပြီး Enter နှိပ်ပါ။
@@ -95,7 +95,7 @@ export default function Install() {
             <strong>Load Temporary Add-on…</strong> ကို နှိပ်ပါ။
           </li>
           <li>
-            Download ယူထားသော <code>panda-wrapped.zip</code> ဖိုင်ကို တိုက်ရိုက် ရွေးပါ။
+            Download ယူထားသော <code>panda-wrapped-0.1.0-firefox.zip</code> ဖိုင်ကို တိုက်ရိုက် ရွေးပါ။
           </li>
           <li>
             <strong>Panda Wrapped (unofficial)</strong> စာရင်းတွင် ပေါ်လာလျှင် ထည့်သွင်းပြီးပါပြီ။

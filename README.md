@@ -9,12 +9,15 @@ animated slide deck — all locally in your browser.
 
 ## Layout
 
+npm-workspaces monorepo (not pnpm):
+
 | Path              | What                                                   |
 |-------------------|--------------------------------------------------------|
-| `packages/core`   | Pure TS: sanitize, stats, fetcher (Vitest)             |
-| `packages/ui`     | Shared Tailwind tokens / components / i18n             |
+| `packages/core`   | Pure TS: sanitize, stats, fetcher, format (Vitest)     |
+| `packages/ui`     | Shared Tailwind v4 design tokens (`tokens.css`)        |
+| `packages/slides` | Shared Wrapped slide deck (English) + count-up hook    |
 | `apps/extension`  | MV3 extension (Vite + React + Tailwind + Motion)       |
-| `apps/site`       | Landing page (Next.js)                                 |
+| `apps/site`       | Landing page (Next.js, Myanmar-primary copy + demo)    |
 
 ## Commands
 
@@ -25,4 +28,6 @@ npm run build:ext    # -> apps/extension/dist  (chrome://extensions → Load unp
 npm run dev:ext      # rebuild wrapped/background on change
 npm run dev:site     # landing page at http://localhost:3000
 npm run build:site
+npm run typecheck    # core + extension (site has no typecheck script)
+npm run package:ext  # build + zip into apps/extension/release (gitignored)
 ```

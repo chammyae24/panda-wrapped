@@ -4,7 +4,12 @@ import type { ReactNode } from "react";
 import { useCountUp } from "./useCountUp.ts";
 
 export type SlideDef = { id: string; bg: string; fg: string; render: () => ReactNode };
-export type SlideOptions = { /** Show vendor photos; off for demo data with no real images. */ images?: boolean };
+export type SlideOptions = {
+  /** Show vendor photos; off for demo data with no real images. */
+  images?: boolean;
+  /** Map of image URL -> data URL, for canvas/PNG/video export (CORS-tainted images). */
+  imageMap?: Record<string, string>;
+};
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -32,7 +37,7 @@ function Kicker({ children }: { children: ReactNode }) {
   );
 }
 
-function Count({ value, format = (n: number) => formatNumber(n) }: { value: number; format?: (n: number) => string }) {
+function Count({ value, format = formatNumber }: { value: number; format?: (n: number) => string }) {
   const v = useCountUp(value);
   return <span className="tabular">{format(v)}</span>;
 }
@@ -58,7 +63,10 @@ const shortName = (n: string) => n.replace(/\s*\(.*\)\s*$/, "");
 const branch = (n: string) => n.match(/\((.*)\)\s*$/)?.[1];
 
 export function buildSlides(s: Stats, year: YearFilter, opts: SlideOptions = {}): SlideDef[] {
-  const img = (src?: string) => (opts.images === false ? undefined : src);
+  const img = (src?: string) => {
+    if (opts.images === false || !src) return undefined;
+    return opts.imageMap?.[src] ?? src;
+  };
   const yearLabel = year === "all" ? "All time" : String(year);
   const top = s.topRestaurants[0];
   const dish = s.topDishes[0];
@@ -66,6 +74,9 @@ export function buildSlides(s: Stats, year: YearFilter, opts: SlideOptions = {})
   const maxHour = Math.max(...s.hours, 1);
   const maxMonth = Math.max(...s.months, 1);
   const feesPaid = s.fees.delivery + s.fees.priority + s.fees.service + s.fees.container;
+  const biggestDate = s.biggestOrder
+    ? `${Number(s.biggestOrder.orderedAt.slice(8, 10))} ${MONTHS[Number(s.biggestOrder.orderedAt.slice(5, 7)) - 1]}`
+    : "";
 
   const slides: SlideDef[] = [
     {
@@ -173,8 +184,7 @@ export function buildSlides(s: Stats, year: YearFilter, opts: SlideOptions = {})
             </motion.div>
             {s.biggestOrder && (
               <motion.p {...rise(0.6)} className="mt-4 text-sm leading-snug opacity-75">
-                Your biggest order was from {shortName(s.biggestOrder.vendor.name)} on{" "}
-                {new Date(s.biggestOrder.orderedAt.replace(" ", "T")).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}.
+                Your biggest order was from {shortName(s.biggestOrder.vendor.name)} on {biggestDate}.
               </motion.p>
             )}
           </div>
@@ -406,9 +416,7 @@ export function buildSlides(s: Stats, year: YearFilter, opts: SlideOptions = {})
           </div>
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">Spent</p>
-            <p className="font-display text-4xl font-extrabold tabular">
-              {formatNumber(Math.round(s.totalSpent / 1000))}k
-            </p>
+            <p className="font-display text-4xl font-extrabold tabular">{formatNumber(Math.round(s.totalSpent / 1000))}k</p>
           </div>
           <div className="col-span-2 rounded-2xl bg-ink/25 p-4">
             <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">Top restaurants</p>

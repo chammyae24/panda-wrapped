@@ -26,10 +26,12 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/noto-sans-myanmar": "^5.3.1",
     "@fw/core": "*",
+    "@fw/slides": "*",
     "@fw/ui": "*",
+    "html-to-image": "^1.11.13",
     "motion": "^15.0.1",
+    "mp4-muxer": "^5.2.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "@fw/slides": "*"
+    "react-dom": "^19.3.1"
   }
 }

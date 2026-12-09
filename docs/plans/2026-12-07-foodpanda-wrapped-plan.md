@@ -141,8 +141,8 @@ fetchAllOrders(opts: { fetchPage: FetchPage; limit?: number; delayMs?: () => num
 ### Task 2.1: `content/api.ts` fetchPage
 - [x] `fetch(url, {credentials:"include", headers:{accept:"application/json"}})`. Map 401/403 → `AUTH_REQUIRED`, 429 → `RATE_LIMITED`, 5xx → `SERVER`.
 - [x] Auth fallback (pending header confirmation): on 401, read token from `document.cookie` `token=` or `localStorage` keys matching /token/i, retry with `Authorization: Bearer`. Isolate in `getAuthHeaders()`.
-  - **Implemented:** the real request uses `Authorization: Bearer <JWT>` + `X-FP-API-KEY: volo` (cookies alone are not enough). `api.ts#findToken()` scans cookies + web storage for a non-expired JWT with `API_CUSTOMER` scope. `language_id=3` matches the web app.
-- [x] `language_id` from page `<html lang>` (en → 1, my → 3; verify).
+  - **Implemented:** the real request uses `Authorization: Bearer <JWT>` + `X-FP-API-KEY: volo` (cookies alone are not enough). `api.ts#findToken()` scans cookies + web storage for a non-expired JWT with `API_CUSTOMER` scope.
+- [x] `language_id` from page `<html lang>` (en → 1, my → 3). Tokens without a finite `exp` are rejected.
 - [ ] Manual verify on real account. Commit.
 
 ### Task 2.2: Content UI
@@ -161,13 +161,14 @@ fetchAllOrders(opts: { fetchPage: FetchPage; limit?: number; delayMs?: () => num
 ### Task 3.1: Deck engine
 - [x] Story progress bar, tap left/right halves, ←/→, hold-to-pause, auto-advance 6s, Motion `AnimatePresence` transitions, count-up hook.
 ### Task 3.2 ✅: Slides 1–7 per spec §8 with per-slide gradient palettes.
-### Task 3.3 (year picker + empty state done): Year picker, EN/MY toggle (persisted to storage), empty state, Clear data, Export/Import JSON.
+### Task 3.3 ✅: Year picker, empty state. (EN/MY slide localization and Export/Import/Clear JSON were built then deliberately removed — slides are English-only; see Task 3.6. Re-fetching overwrites saved data; removing the extension deletes it.)
 ### Task 3.4 ✅: Fonts — bundle display font + Noto Sans Myanmar locally.
-### Task 3.5: PNG export via `html-to-image` at 1080×1920; logos pre-fetched to data URLs, fallback initials.
+### Task 3.5 ✅: PNG export via `html-to-image` at 1080×1920 (progress/nav stripped); logos pre-fetched to data URLs, fallback initials.
+### Task 3.6 ✅: Whole-deck animated video download — each slide plays its entrance animations off-screen (2.4s/slide) while the DOM is snapshotted onto a 720×1280 canvas. Primary capture is deterministic: `MotionGlobalConfig.useManualTiming` + `processFrame` step Motion's clock in fixed 33ms virtual increments (snapshot cost affects generation time, never smoothness); fonts embedded once via `fontEmbedCSS`, no grain blend layer. Earlier realtime versions (1080p→720p→540p) all lagged because snapshot rasterization blocks the main thread the animations run on. MediaRecorder fallback keeps realtime quantized capture; story progress bars redrawn per snapshot. Encoding: WebCodecs H.264 + `mp4-muxer` produces `.mp4`; falls back to `MediaRecorder` (MP4 where supported, else WebM) when WebCodecs/AVC is unavailable.
 
 ## Phase 4 — Landing site
-### Task 4.1: Hero with live demo deck (shared slides with mock data), 3 steps, privacy, FAQ, CTA, EN/MY, "not affiliated" notice.
-### Task 4.2: Static export + Vercel deploy.
+### Task 4.1 ✅ (mostly): Hero with live demo deck (shared English slides with mock data; page copy itself is Myanmar), steps, privacy, FAQ/support, CTA, "unofficial" notice.
+### Task 4.2: Static export + Vercel deploy. (Check `next.config.ts` output setting before deploying.)
 
 ## Phase 5 — Release
 ### Task 5.1: Icons, store screenshots, privacy policy page, Chrome Web Store listing.

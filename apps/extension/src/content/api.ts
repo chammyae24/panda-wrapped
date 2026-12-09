@@ -1,8 +1,11 @@
 import { FetchError, type FetchPage } from "@fw/core";
 
 const API = "https://mm.fd-api.com/api/v5/orders/order_history";
-// The Foodpanda MM web app itself sends language_id=3 (observed in a real request).
-const LANGUAGE_ID = 3;
+// Match the web app's language: <html lang="my"> -> 3, otherwise English -> 1.
+// (Observed in real requests: the MM web app sends language_id=3 for Burmese.)
+function languageId(): number {
+  return document.documentElement.lang.toLowerCase().startsWith("my") ? 3 : 1;
+}
 
 const JWT_RE = /ey[\w-]+\.ey[\w-]+\.[\w-]+/g;
 
@@ -20,7 +23,7 @@ function isCustomerToken(jwt: string): boolean {
   const p = decodePayload(jwt);
   if (!p) return false;
   const exp = Number(p.expires ?? p.exp);
-  const notExpired = !Number.isFinite(exp) || exp * 1000 > Date.now();
+  const notExpired = Number.isFinite(exp) && exp * 1000 > Date.now();
   return notExpired && /API_CUSTOMER/.test(String(p.scope ?? "")) && p.client_id !== undefined;
 }
 
@@ -59,7 +62,7 @@ export const fetchPage: FetchPage = async (offset, limit) => {
     include: "order_products,order_details",
     offset: String(offset),
     limit: String(limit),
-    language_id: String(LANGUAGE_ID),
+    language_id: String(languageId()),
     item_replacement: "true",
   }).toString();
 
