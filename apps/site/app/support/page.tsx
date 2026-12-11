@@ -36,8 +36,11 @@ export default function Support() {
       </GuideSection>
       <GuideSection title="Which browsers does it work in?">
         <p>
-          Microsoft Edge and Chrome on desktop, and Firefox on desktop and on Android mobile.
-          Get it from <Link href="/install">the install page</Link> — Firefox and Edge installs come
+          Firefox and Microsoft Edge on desktop and on Android mobile, and Chrome on desktop.
+          On mobile in Firefox or Edge, open foodpanda.com.mm with desktop site mode on —
+          <strong>Desktop site</strong> in Firefox&rsquo;s menu, or <strong>View desktop site</strong> in Edge&rsquo;s.
+          Otherwise the <strong>Get my Wrapped</strong> button will not appear. Get it from{" "}
+          <Link href="/install">the install page</Link> — Firefox and Edge installs come
           from their add-on stores, while Chrome still uses the temporary download until its
           Chrome Web Store listing is approved.
         </p>
@@ -45,7 +48,7 @@ export default function Support() {
       <GuideSection title="Why does it say “No orders yet”?">
         <ol>
           <li>Open your order history on Foodpanda Myanmar. Check that you’re in the account with the orders you want to see.</li>
-          <li>Refresh the Foodpanda tab after installing or signing in. Choose <strong>Get my Wrapped</strong> and keep the tab open until the fetch finishes.</li>
+          <li>Refresh the Foodpanda tab after installing or signing in. On mobile in Firefox or Edge, turn on desktop site mode first (<strong>Desktop site</strong> in Firefox&rsquo;s menu, <strong>View desktop site</strong> in Edge&rsquo;s) — the button only appears on the desktop site. Choose <strong>Get my Wrapped</strong> and keep the tab open until the fetch finishes.</li>
           <li>If Foodpanda asks you to log in again, renew your session. For a network error, check your connection. For a rate limit, wait a minute before choosing <strong>Try again</strong>.</li>
         </ol>
         <p>
