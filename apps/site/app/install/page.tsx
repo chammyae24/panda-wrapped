@@ -4,13 +4,16 @@ import { GuidePage, GuideSection } from "../components/GuidePage";
 
 export const metadata: Metadata = {
   title: "ထည့်သွင်းနည်း | Panda Wrapped",
-  description: "Panda Wrapped ကို Chrome၊ Edge သို့မဟုတ် Firefox တွင် ထည့်သွင်းပြီး Foodpanda Myanmar Wrapped ကို ကြည့်ရှုပါ။",
+  description:
+    "Panda Wrapped ကို Microsoft Edge သို့မဟုတ် Firefox (desktop နှင့် Android mobile) Add-ons store မှ ထည့်သွင်းပြီး Foodpanda Myanmar Wrapped ကို ကြည့်ရှုပါ။",
 };
 
-// Temporary builds while the store listings are in review. Swap to the store URLs once approved.
+// Firefox and Edge are approved and listed on their add-on stores. Chrome is still in
+// review on the Chrome Web Store, so it keeps using the temporary MediaFire build for now.
 const downloads = {
-  chrome: "https://www.mediafire.com/file/64toz4cgufqn8aa/panda-wrapped-0.1.0-chrome.zip/file",
-  firefox: "https://www.mediafire.com/file/hjt6jv1vatidm05/panda-wrapped-0.1.0-firefox.zip/file",
+  chrome: "https://www.mediafire.com/file/64toz4cgufqn8aa/panda-wrapped-0.1.1-chrome.zip/file",
+  edge: "https://microsoftedge.microsoft.com/addons/detail/panda-wrapped-unofficial/ijbkejofddippkamkkbaggpjfppfhgac",
+  firefox: "https://addons.mozilla.org/en-US/firefox/addon/panda-wrapped-unofficial/",
 };
 
 function DownloadButton({ href, label }: { href: string; label: string }) {
@@ -33,14 +36,14 @@ export default function Install() {
     <GuidePage
       lang="my"
       title="Panda Wrapped ထည့်သွင်းနည်း"
-      intro="Extension ကို Chrome Web Store နှင့် Firefox Add-ons တွင် စိစစ်နေဆဲ ဖြစ်ပါသည်။ ယခုလောလောဆယ် အောက်ပါ link များမှ download ယူပြီး Developer mode ဖြင့် ထည့်သွင်း စမ်းသုံးနိုင်ပါသည်။ ကွန်ပျူတာ (desktop) browser တွင်သာ အသုံးပြုနိုင်ပါသည်။"
+      intro="Panda Wrapped ကို Firefox Add-ons နှင့် Microsoft Edge Add-ons တို့တွင် ထည့်သွင်းနိုင်ပါပြီ။ Firefox ကို desktop နှင့် Android mobile နှစ်ခုလုံးတွင် အသုံးပြုနိုင်ပါသည်။ Chrome Web Store တွင် စိစစ်နေဆဲ ဖြစ်သောကြောင့် Chrome အတွက်သာ အောက်ပါ ZIP ကို download ယူပြီး Developer mode ဖြင့် ထည့်သွင်းရမည် ဖြစ်ပါသည်။"
     >
       <GuideSection title="Google Chrome">
         <DownloadButton href={downloads.chrome} label="Chrome အတွက် Download" />
         <ol>
           <li>
             အထက်ပါ ခလုတ်ကို နှိပ်ပါ။ MediaFire စာမျက်နှာ ပွင့်လာလျှင် အပြာရောင် <strong>Download</strong> ခလုတ်ကို နှိပ်ပြီး{" "}
-            <code>panda-wrapped-0.1.0-chrome.zip</code> ကို ယူပါ။ (ကြော်ငြာ popup များ ပေါ်လာပါက ပိတ်လိုက်ပါ။)
+            <code>panda-wrapped-0.1.1-chrome.zip</code> ကို ယူပါ။ (ကြော်ငြာ popup များ ပေါ်လာပါက ပိတ်လိုက်ပါ။)
           </li>
           <li>
             Download ရလာသော ZIP ဖိုင်ကို right-click နှိပ်ပြီး <strong>Extract All</strong> ဖြင့် ဖြည်ပါ။ ဖြည်ထားသော folder ကို
@@ -64,48 +67,45 @@ export default function Install() {
       </GuideSection>
 
       <GuideSection title="Microsoft Edge">
-        <p>Edge တွင် Chrome အတွက် ZIP ကိုပဲ အသုံးပြုပါ။</p>
-        <DownloadButton href={downloads.chrome} label="Edge အတွက် Download" />
+        <DownloadButton href={downloads.edge} label="Edge Add-ons တွင် ရယူရန်" />
         <ol>
-          <li>ZIP ကို download ယူပြီး folder တစ်ခုအဖြစ် ဖြည်ထားပါ။</li>
+          <li>အထက်ပါ ခလုတ်ကို နှိပ်ပါ။ Microsoft Edge Add-ons စာမျက်နှာ ပွင့်လာပါမည်။</li>
           <li>
-            Address bar တွင် <code>edge://extensions</code> ဟု ရိုက်ပြီး Enter နှိပ်ပါ။
+            <strong>Get extension</strong> ခလုတ်ကို နှိပ်ပါ။
           </li>
           <li>
-            ဘယ်ဘက် menu ရှိ <strong>Developer mode</strong> ကို ဖွင့်ပါ။
+            အတည်ပြုရန် dialog ပေါ်လာလျှင် <strong>Add extension</strong> ကို နှိပ်ပါ။
           </li>
           <li>
-            <strong>Load unpacked</strong> ကို နှိပ်ပြီး <code>manifest.json</code> ပါသော folder ကို ရွေးပါ။
+            Extension ထည့်သွင်းပြီးပါက Edge toolbar ရှိ ပဟေဠိပုံ (🧩) icon မှ <strong>Panda Wrapped (unofficial)</strong> ကို
+            pin လုပ်ထားနိုင်ပါသည်။
           </li>
         </ol>
       </GuideSection>
 
       <GuideSection title="Mozilla Firefox">
-        <DownloadButton href={downloads.firefox} label="Firefox အတွက် Download" />
-        <p>Firefox 140 သို့မဟုတ် နောက်ပိုင်း version လိုအပ်ပါသည်။</p>
+        <p>
+          Firefox ကို <strong>desktop</strong> နှင့် <strong>Android mobile</strong> နှစ်ခုလုံးတွင် အသုံးပြုနိုင်ပါသည်။ Desktop
+          အတွက် Firefox 140 သို့မဟုတ် နောက်ပိုင်း၊ Android mobile အတွက် Firefox 142 သို့မဟုတ် နောက်ပိုင်း version လိုအပ်ပါသည်။
+        </p>
+        <DownloadButton href={downloads.firefox} label="Firefox Add-ons တွင် ရယူရန်" />
+        <p>
+          <strong>Desktop နှင့် Android mobile နှစ်ခုစလုံးအတွက်:</strong>
+        </p>
         <ol>
+          <li>အထက်ပါ ခလုတ်ကို နှိပ်ပါ။ Firefox Add-ons (addons.mozilla.org) စာမျက်နှာ ပွင့်လာပါမည်။</li>
           <li>
-            အထက်ပါ ခလုတ်မှ MediaFire စာမျက်နှာသို့ သွားပြီး <strong>Download</strong> ကို နှိပ်ကာ{" "}
-            <code>panda-wrapped-0.1.0-firefox.zip</code> ကို ယူပါ။ ဤ ZIP ကို ဖြည်ရန် မလိုပါ။
+            <strong>+ Add to Firefox</strong> ခလုတ်ကို နှိပ်ပါ။
           </li>
           <li>
-            Address bar တွင် <code>about:debugging#/runtime/this-firefox</code> ဟု ရိုက်ပြီး Enter နှိပ်ပါ။
+            အတည်ပြုရန် dialog ပေါ်လာလျှင် <strong>Add</strong> (သို့မဟုတ် Android တွင် <strong>Install</strong>) ကို နှိပ်ပါ။
           </li>
           <li>
-            <strong>Load Temporary Add-on…</strong> ကို နှိပ်ပါ။
-          </li>
-          <li>
-            Download ယူထားသော <code>panda-wrapped-0.1.0-firefox.zip</code> ဖိုင်ကို တိုက်ရိုက် ရွေးပါ။
-          </li>
-          <li>
-            <strong>Panda Wrapped (unofficial)</strong> စာရင်းတွင် ပေါ်လာလျှင် ထည့်သွင်းပြီးပါပြီ။
+            <strong>Panda Wrapped (unofficial)</strong> ထည့်သွင်းပြီးပါက foodpanda.com.mm ကို ဖွင့်ပါ။ Orders စာမျက်နှာတွင်{" "}
+            <strong>Get my Wrapped</strong> ခလုတ် ပေါ်လာပါမည်။ Android တွင် extension ကို Firefox ၏ menu (
+            <strong>⋮ &gt; Extensions</strong>) မှာလည်း ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်။
           </li>
         </ol>
-        <p>
-          <strong>သတိပြုရန်</strong> — Firefox တွင် ဤနည်းဖြင့် ထည့်ထားသော extension သည် ယာယီသာ ဖြစ်ပြီး Firefox ကို
-          ပိတ်ပြီး ပြန်ဖွင့်လျှင် ပျောက်သွားပါမည်။ ထိုအခါ အဆင့် ၂ မှ ၄ ကို ပြန်လုပ်ပါ။ Firefox Add-ons တွင် အတည်ပြုပြီးပါက
-          ပုံမှန်အတိုင်း ထည့်သွင်းနိုင်ပါမည်။
-        </p>
       </GuideSection>
 
       <GuideSection title="ပထမဆုံး Wrapped ကြည့်ရန်">

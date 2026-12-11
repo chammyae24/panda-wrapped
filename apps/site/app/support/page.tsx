@@ -34,6 +34,14 @@ export default function Support() {
           website. The extension uses the Myanmar order-history service and shows spending in MMK.
         </p>
       </GuideSection>
+      <GuideSection title="Which browsers does it work in?">
+        <p>
+          Microsoft Edge and Chrome on desktop, and Firefox on desktop and on Android mobile.
+          Get it from <Link href="/install">the install page</Link> — Firefox and Edge installs come
+          from their add-on stores, while Chrome still uses the temporary download until its
+          Chrome Web Store listing is approved.
+        </p>
+      </GuideSection>
       <GuideSection title="Why does it say “No orders yet”?">
         <ol>
           <li>Open your order history on Foodpanda Myanmar. Check that you’re in the account with the orders you want to see.</li>

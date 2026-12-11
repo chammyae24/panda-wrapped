@@ -3,8 +3,8 @@ import { SiteFooter } from "./components/SiteFooter";
 import WrappedDemo from "./demo/WrappedDemo";
 
 const steps = [
-  { n: "၀၁", title: "Extension ထည့်ပါ", body: "Panda Wrapped ကို Chrome၊ Edge သို့မဟုတ် Firefox တွင် ထည့်သွင်းပါ။ ထည့်နည်းကို ဤနေရာတွင် ကြည့်ပါ။", href: "/install" },
-  { n: "၀၂", title: "Foodpanda သို့ log in ဝင်ပါ", body: "ကွန်ပျူတာပေါ်ရှိ browser တွင် foodpanda.com.mm ကို ဖွင့်ပါ။" },
+  { n: "၀၁", title: "Extension ထည့်ပါ", body: "Panda Wrapped ကို Edge သို့မဟုတ် Firefox (desktop နှင့် Android mobile) တွင် store မှ ထည့်သွင်းပါ။ Chrome အတွက် ထည့်နည်းကိုလည်း ဤနေရာတွင် ကြည့်ပါ။", href: "/install" },
+  { n: "၀၂", title: "Foodpanda သို့ log in ဝင်ပါ", body: "Chrome/Edge desktop သို့မဟုတ် Firefox desktop/Android mobile browser တွင် foodpanda.com.mm ကို ဖွင့်ပါ။" },
   {
     n: "၀၃",
     title: "Orders စာမျက်နှာသို့ သွားပါ",
@@ -44,8 +44,8 @@ export default function Home() {
               </Link>
             </div>
             <p className="max-w-xl text-sm leading-7 text-cream/60">
-              Chrome Web Store နှင့် Firefox Add-ons တွင် စိစစ်နေဆဲ ဖြစ်ပါသည်။ ယခုလောလောဆယ် download ယူပြီး
-              Developer mode ဖြင့် စမ်းသုံးနိုင်ပါသည်။
+              Firefox Add-ons နှင့် Microsoft Edge Add-ons တွင် ထည့်သွင်းနိုင်ပါပြီ။ Firefox Android mobile တွင်လည်း
+              အသုံးပြုနိုင်ပါသည်။ Chrome Web Store တွင် စိစစ်နေဆဲ ဖြစ်ပါသည်။
             </p>
           </div>
           <div className="-mx-6 lg:mx-0">
